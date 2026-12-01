@@ -1,0 +1,37 @@
+{
+  "tool": "Built-in image_gen",
+  "use_case": "background-extraction",
+  "prompt": "Remove the full dark/blue geometric background and corner graphics. Preserve each person's identity, facial features, expression, hair, glasses, clothing, colors, and pose; no retouching or restyling. Output a clean transparent PNG portrait cutout with genuine alpha.",
+  "portraits": [
+    {
+      "file": "siraj.png",
+      "person": "siraj",
+      "source": "First user-provided portrait"
+    },
+    {
+      "file": "abdul-rahuman.png",
+      "person": "abdul-rahuman",
+      "source": "User-provided portrait in the stated order"
+    },
+    {
+      "file": "rajendiran-m.png",
+      "person": "rajendiran-m",
+      "source": "User-provided portrait in the stated order"
+    },
+    {
+      "file": "deepan-raj.png",
+      "person": "deepan-raj",
+      "source": "User-provided portrait in the stated order"
+    },
+    {
+      "file": "sanjay.png",
+      "person": "sanjay",
+      "source": "User-provided portrait in the stated order"
+    },
+    {
+      "file": "subash.png",
+      "person": "subash",
+      "source": "User-provided portrait in the stated order"
+    }
+  ]
+}

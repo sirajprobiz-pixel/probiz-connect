@@ -1,0 +1,10 @@
+.academy-resources { margin-top: .75rem; padding: clamp(48px, 6vw, 96px) clamp(24px, 4vw, 64px); background: #f1f4f8; border: 1px solid var(--hairline); border-radius: var(--radius-card-lg); }
+.resource-heading { display: flex; justify-content: space-between; align-items: end; gap: 28px; margin-top: 24px; }
+.resource-heading h2 { font-size: clamp(32px, 4vw, 64px); font-weight: 400; line-height: 1.08; letter-spacing: -.045em; }
+.resource-heading p { max-width: 340px; color: var(--ink-soft); font-size: 15px; line-height: 1.7; }
+.resource-folders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-items: center; gap: 40px 20px; padding-top: 110px; }
+.resource-hint { text-align: center; color: var(--ink-soft); font-size: 12px; letter-spacing: .06em; margin-top: 36px; }
+#academy-features-root { margin-top: .75rem; border-radius: var(--radius-card-lg); overflow: hidden; }
+#academy-features-root .ib-root { --ib-sans: "Onest", system-ui, sans-serif; }
+@media (max-width: 1100px) { .resource-folders { grid-template-columns: 1fr; gap: 100px; } }
+@media (max-width: 640px) { .resource-heading { display: block; } .resource-heading p { margin-top: 20px; } .academy-resources { padding-inline: 12px; } .resource-heading, .academy-resources > .eyebrow { margin-inline: 12px; } }

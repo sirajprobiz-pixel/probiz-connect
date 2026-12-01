@@ -1,0 +1,18 @@
+.ac-liquid-header { position:relative; z-index:50; display:flex; align-items:center; justify-content:space-between; gap:22px; padding:18px clamp(24px,3vw,64px); min-height:104px; background:#f8fafb; }
+.ac-liquid-header .ac-brand { flex-shrink:0; }
+.ac-liquid-nav-scroll { min-width:0; padding:16px; margin:-16px; }
+.ac-liquid-header .nimbus-nav { font-family:"Onest",system-ui,sans-serif; background:#e4edf3; }
+.ac-liquid-header .nimbus-item { font-size:12px; padding-inline:12px; white-space:nowrap; }
+.ac-liquid-cta { flex-shrink:0; font-size:12px; gap:14px; min-height:46px; padding:12px 20px; }
+@media(max-width:1250px) {
+  .ac-liquid-header { flex-wrap:wrap; gap:16px; padding-bottom:8px; }
+  .ac-liquid-cta { margin-left:auto; }
+  .ac-liquid-nav-scroll { order:3; width:calc(100% + 32px); flex-basis:calc(100% + 32px); overflow-x:auto; overflow-y:hidden; scrollbar-width:thin; overscroll-behavior-x:contain; }
+  .ac-liquid-header .nimbus-nav { display:flex; width:max-content; margin-inline:auto; }
+}
+@media(max-width:520px) {
+  .ac-liquid-header { padding:16px 20px 8px; }
+  .ac-liquid-header .ac-brand { font-size:22px; }
+  .ac-liquid-cta { padding:10px 14px; min-height:42px; font-size:11px; }
+  .ac-liquid-header .nimbus-item { padding-inline:13px; }
+}

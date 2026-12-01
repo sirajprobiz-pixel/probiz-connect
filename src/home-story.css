@@ -1,0 +1,62 @@
+.home-story { margin-top:12px; padding:clamp(36px,5vw,76px) clamp(22px,4vw,64px); border-radius:var(--radius-card-lg); color:#142d4b; overflow:hidden; }
+.home-story h2 { margin:20px 0 0; font-size:clamp(32px,4.1vw,60px); line-height:1.08; font-weight:400; letter-spacing:-.045em; }
+.home-story h2 em { font-family:Georgia,serif; font-weight:400; }
+.story-heading { display:flex; align-items:end; justify-content:space-between; gap:32px; margin-bottom:34px; }
+.story-heading > p { max-width:340px; font-size:14px; line-height:1.8; color:#65778b; }
+.story-workday { background:#eef3fa; border:1px solid #e1e9f4; }
+.workday-tabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; padding:7px; background:#e0e8f3; border-radius:18px; }
+.workday-tabs button { display:flex; align-items:center; justify-content:center; gap:10px; padding:16px 10px; border:0; border-radius:12px; background:transparent; color:#536983; font:inherit; font-size:12px; line-height:1.5; transition:background .25s,color .25s,box-shadow .25s; }
+.workday-tabs button[aria-selected=true] { background:#fff; color:#173f75; box-shadow:0 3px 10px #102a490a; }
+.workday-tabs button:hover { color:#173f75; background:#ffffff80; }
+.workday-step { font-size:10px; opacity:.6; }
+.workday-tabs svg { flex-shrink:0; }
+.workday-panel { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:clamp(24px,4vw,60px); margin-top:24px; padding:clamp(20px,3vw,40px); border:1px solid #dfe7f0; border-radius:22px; background:#fff; }
+.workday-art { min-width:0; position:relative; padding:14px 0 40px; }
+.workday-art img { width:100%; height:300px; object-fit:contain; animation:story-enter .55s ease both; }
+.workday-art-label { display:flex; align-items:center; justify-content:center; gap:8px; font-size:11px; color:#49617f; position:absolute; bottom:5px; left:0; right:0; }
+.workday-art-label > span { width:6px; height:6px; background:#4b91d5; border-radius:50%; }
+.workday-copy { min-width:0; animation:story-enter .5s ease both; }
+.workday-copy h3 { font-size:clamp(25px,2.5vw,36px); font-weight:400; line-height:1.15; letter-spacing:-.035em; margin:16px 0; max-width:440px; }
+.workday-copy > p,.story-role-card > p,.onboarding-intro p,.onboarding-step p { font-size:14px; line-height:1.8; color:#65778b; }
+.workday-copy ul,.story-role-card ul { padding:0; margin:22px 0; display:grid; gap:12px; list-style:none; }
+.workday-copy li,.story-role-card li { display:flex; align-items:flex-start; gap:9px; font-size:12px; line-height:1.65; color:#3b536f; }
+.workday-copy li svg,.story-role-card li svg { flex-shrink:0; margin-top:3px; color:#287b79; }
+.story-link { display:inline-flex; align-items:center; gap:16px; padding-bottom:7px; border-bottom:1px solid #9baec3; font-size:12px; line-height:1.5; color:#173f75; }
+.workday-footer { display:flex; align-items:center; justify-content:space-between; gap:20px; padding-top:20px; }
+.workday-footer > span { font-size:12px; line-height:1.7; color:#65778b; }
+.workday-footer button { display:inline-flex; align-items:center; gap:12px; border:0; background:transparent; font:inherit; font-size:12px; color:#173f75; padding:8px; white-space:nowrap; }
+.story-roles { background:#102b4b; color:#f5f8ff; }
+.story-roles .story-heading > p { color:#b1c1d5; }
+.story-role-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.story-role-card { padding:28px; border:1px solid #ffffff26; background:#ffffff06; border-radius:20px; display:flex; flex-direction:column; align-items:flex-start; }
+.story-role-icon { width:52px; height:52px; display:grid; place-items:center; background:#ffffff0d; border:1px solid #ffffff20; border-radius:15px; margin-bottom:26px; color:#a9cfff; }
+.story-role-card h3 { font-size:26px; font-weight:400; letter-spacing:-.035em; line-height:1.15; margin:16px 0; }
+.story-role-card > p { color:#b1c1d5; }
+.story-role-card li { color:#d4deeb; }
+.story-role-card li svg { color:#99d9ce; }
+.story-role-card .story-link { color:#f5f8ff; border-color:#ffffff50; margin-top:auto; }
+.story-onboarding { display:grid; grid-template-columns:.9fr 1.1fr; gap:clamp(28px,5vw,80px); background:#f6f3ed; }
+.onboarding-intro > div > p { margin-top:24px; max-width:390px; }
+.story-primary { display:inline-flex; align-items:center; justify-content:center; gap:20px; padding:15px 22px; margin-top:24px; border-radius:30px; background:#173f75; color:white; font-size:13px; }
+.story-primary:hover { background:#2563c9; }
+.onboarding-prep { margin-top:36px; padding:24px; border-radius:18px; border:1px solid #dfdfd7; max-width:400px; }
+.onboarding-prep p { margin:12px 0 18px; font-size:13px; }
+.onboarding-steps { display:grid; gap:0; }
+.onboarding-step { display:grid; grid-template-columns:40px 1fr; gap:18px; padding:24px 0; border-bottom:1px solid #dce0df; }
+.onboarding-steps > div:first-child .onboarding-step { padding-top:0; }
+.onboarding-steps > div:last-child .onboarding-step { border-bottom:0; }
+.onboarding-number { width:36px; height:36px; display:grid; place-items:center; border:1px solid #cdd6df; border-radius:50%; font-size:11px; color:#536983; }
+.onboarding-step h3 { margin:3px 0 10px; font-weight:500; font-size:21px; letter-spacing:-.025em; }
+.onboarding-step details { margin-top:14px; }
+.onboarding-step summary { display:flex; align-items:center; justify-content:space-between; cursor:pointer; padding:8px 0; font-size:12px; color:#173f75; list-style:none; }
+.onboarding-step summary::-webkit-details-marker { display:none; }
+.onboarding-step summary span { font-size:19px; transition:rotate .2s; }
+.onboarding-step details[open] summary span { rotate:45deg; }
+.onboarding-step details p { padding:12px 16px; background:#ffffffa6; border-radius:12px; font-size:12px; }
+.home-story a:focus-visible,.home-story button:focus-visible,.home-story summary:focus-visible,.workday-panel:focus-visible { outline:2px solid #4c91e6; outline-offset:5px; }
+@keyframes story-enter { from { opacity:0; translate:0 12px; } to { opacity:1; translate:0 0; } }
+@media(max-width:1000px) { .workday-tabs button { flex-wrap:wrap; gap:6px; } .workday-tabs button > span:last-child { flex-basis:100%; } .story-role-grid { grid-template-columns:1fr; } .story-role-card { display:grid; grid-template-columns:64px 1fr; column-gap:18px; padding:24px; } .story-role-icon { grid-row:1 / 5; margin:0; } .story-role-card > .home-kicker,.story-role-card h3,.story-role-card > p,.story-role-card ul,.story-role-card .story-link { grid-column:2; } .story-role-card .story-link { justify-self:start; } .story-onboarding { grid-template-columns:1fr; } .onboarding-prep { max-width:none; } }
+@media(max-width:700px) { .story-heading { flex-direction:column; align-items:flex-start; gap:20px; } .story-heading > p { max-width:100%; } .workday-tabs { grid-template-columns:1fr 1fr; } .workday-tabs button { padding:12px 8px; } .workday-panel { grid-template-columns:1fr; gap:18px; padding:20px; } .workday-art img { height:200px; } .workday-art { padding-bottom:28px; } .workday-footer { flex-direction:column; align-items:flex-start; gap:8px; } .story-role-card { display:flex; } .story-role-icon { margin-bottom:20px; } .story-role-card h3 { font-size:25px; } .onboarding-step { grid-template-columns:32px 1fr; gap:12px; } .onboarding-number { width:30px; height:30px; } .story-primary { width:100%; gap:12px; } }
+@media(prefers-reduced-motion:reduce) { .workday-copy,.workday-art img { animation:none; } .workday-tabs button,.onboarding-step summary span { transition:none; } }
+/* The new walkthrough replaces the previous overlap between these sections. */
+#home-workday-root + #facilities { margin-top:12px; }

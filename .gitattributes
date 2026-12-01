@@ -1,0 +1,5 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# Preserve PDF bytes and keep document assets out of text diffs.
+*.pdf binary

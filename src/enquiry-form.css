@@ -1,0 +1,8 @@
+.enquiry-fields { display: contents; border: 0; padding: 0; margin: 0; min-width: 0; }
+.ct-form .enquiry-newsletter,.ac-form .enquiry-newsletter { display: flex; flex-direction: row; align-items: flex-start; gap: 11px; font-size: 13px; line-height: 1.7; color: #60728c; cursor: pointer; }
+.ct-form .enquiry-newsletter input,.ac-form .enquiry-newsletter input { flex: 0 0 18px; width: 18px; height: 18px; min-height: 18px; margin: 3px 0 0; padding: 0; accent-color: #2563c9; }
+.enquiry-newsletter > span { color: inherit !important; }
+.ct-form .enquiry-error,.ac-form .enquiry-error { border: 1px solid #e5b2b2; border-radius: 12px; background: #fff3f3; color: #923737; padding: 16px; font-size: 14px; line-height: 1.7; }
+.enquiry-error a { text-decoration: underline; text-underline-offset: 3px; }
+.ct-form button:disabled,.ac-form button:disabled { opacity: .65; cursor: default; transform: none; }
+.enquiry-fields:disabled { opacity: .75; }

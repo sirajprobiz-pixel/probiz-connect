@@ -1,0 +1,28 @@
+@config "../../tailwind.calendar.config.cjs";
+.demo-planner { background:#f3f6fb; border:1px solid #e1e8f2; border-radius:28px; margin-top:12px; }
+.demo-planner-heading { display:flex; justify-content:space-between; align-items:end; gap:32px; margin-bottom:32px; }
+.demo-planner-heading h2 { font-size:clamp(32px,3.5vw,52px); line-height:1.08; letter-spacing:-.045em; margin-top:16px; }
+.demo-planner-heading h2 em { font-family:Georgia,serif; font-weight:400; }
+.demo-planner-heading > p { max-width:350px; font-size:14px; }
+.demo-planner-layout { display:grid; grid-template-columns:minmax(0,1fr) 250px; gap:32px; align-items:start; }
+.demo-calendar-scope { min-width:0; font-size:14px; line-height:1.5; }
+.ac-app .demo-calendar-scope :where(p) { color:inherit; line-height:inherit; }
+.ac-app .demo-calendar-scope :where(button,textarea) { font-family:inherit; }
+.demo-calendar-scope .toc-tool svg,.demo-calendar-scope .toc-strip-btn svg,.demo-calendar-scope .toc-side-btn svg,.demo-calendar-scope .toc-pull svg,.demo-calendar-scope .toc-ghost svg { width:1em; height:1em; flex-shrink:0; }
+.demo-calendar-scope .toc-root { max-width:880px; }
+.demo-calendar-scope .toc-hit:disabled + .toc-num { opacity:.22; }
+.demo-calendar-scope .toc-side-btn:disabled { opacity:.45; cursor:default; }
+.demo-planner-instructions { padding:24px; border:1px solid #dce5ef; border-radius:20px; background:#fff; }
+.demo-planner-instructions h3 { font-size:20px; line-height:1.25; letter-spacing:-.025em; margin-bottom:18px; }
+.demo-planner-instructions ol { padding-left:18px; display:grid; gap:14px; color:#61758e; font-size:12px; line-height:1.8; }
+.demo-planner-selection { border-top:1px solid #e2e9f2; margin-top:22px; padding-top:20px; }
+.demo-planner-selection > span { display:block; font-size:10px; text-transform:uppercase; letter-spacing:.1em; color:#6a7a90; }
+.demo-planner-selection strong { display:block; font-size:17px; font-weight:500; margin:10px 0; }
+.demo-planner-selection p { font-size:12px; margin-bottom:20px; }
+.demo-planner-selection a { display:inline-flex; align-items:center; gap:10px; border-bottom:1px solid #a5b7ce; padding-bottom:7px; font-size:12px; }
+.demo-planner-note { font-size:12px; margin:22px 0 0; text-align:center; }
+.demo-calendar-placeholder { min-height:500px; display:grid; place-items:center; border-radius:24px; background:#f3f6fb; }
+.demo-date-help { font-size:12px; color:#6a7a90; line-height:1.7; }
+@media (max-width:1200px) { .demo-planner-layout { grid-template-columns:1fr; } .demo-planner-instructions { display:grid; grid-template-columns:1fr 1fr; gap:12px 28px; } .demo-planner-instructions h3 { grid-column:1; } .demo-planner-instructions ol { grid-column:1; } .demo-planner-selection { grid-column:2; grid-row:1 / 3; border-top:0; border-left:1px solid #e2e9f2; padding:0 0 0 24px; margin:0; } }
+@media (max-width:700px) { .demo-planner { border-radius:22px; } .demo-planner-heading { flex-direction:column; align-items:start; gap:18px; } .demo-planner-heading > p { max-width:none; } .demo-planner.ac-section { padding:32px 14px; } .demo-planner-layout { gap:24px; } .demo-planner-instructions { display:block; } .demo-planner-selection { border-left:0; border-top:1px solid #e2e9f2; padding:20px 0 0; margin-top:20px; } }
+@tailwind utilities;

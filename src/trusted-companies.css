@@ -1,0 +1,11 @@
+.trusted-companies { margin-top:12px; padding:32px 0 40px; border:1px solid var(--hairline); border-radius:var(--radius-card-lg); background:#f5f3ee; color:var(--brand-deep); overflow:hidden; }
+.trusted-companies-heading { display:flex; align-items:center; justify-content:center; gap:20px; padding:0 24px; margin-bottom:30px; }
+.trusted-companies-heading h2 { font-size:10px; font-weight:500; letter-spacing:.15em; text-transform:uppercase; text-align:center; color:var(--ink-soft); }
+.trusted-companies-toggle { display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border:1px solid var(--hairline); border-radius:20px; background:transparent; color:var(--ink-soft); font:inherit; font-size:10px; cursor:pointer; }
+.trusted-companies-toggle:focus-visible { outline:2px solid var(--brand-deep); outline-offset:4px; }
+.trusted-companies-marquee { padding:8px 0; }
+.trusted-company { display:inline-flex; align-items:center; justify-content:center; width:192px; height:56px; flex:0 0 192px; }
+.trusted-company-logo { display:block; flex-shrink:0; height:36px; max-width:184px; overflow:hidden; }
+@media(max-width:640px) { .trusted-companies { padding:26px 0 30px; } .trusted-companies-heading { gap:12px; } .trusted-companies-heading h2 { font-size:9px; letter-spacing:.1em; }  }
+@media(prefers-reduced-motion:reduce) { .trusted-companies-marquee { padding-inline:24px; } .trusted-companies-toggle { display:none; } }
+

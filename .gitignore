@@ -1,0 +1,11 @@
+node_modules
+
+# Local credentials
+.env
+.env.*
+!.env.example
+
+# Build output and local files
+dist/
+.DS_Store
+*.log
