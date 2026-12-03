@@ -205,7 +205,7 @@ function makeCanvas(w: number, h: number) {
 }
 
 /** Paints the card glow at `px` pixels per card width: the resting field and a brighter copy for the breath. */
-function buildField(px: number, seed: number) {
+async function buildField(px: number, seed: number) {
   const w = Math.round(px)
   const h = Math.round(px * HN)
   const rest = makeCanvas(w, h)
@@ -224,6 +224,8 @@ function buildField(px: number, seed: number) {
   const rims = FIELD_RIMS.map(({ shape: [off, sp, sg], color, opacity }) => ({ off, sp, sg, rgb: rgbOf(color), a: opacity }))
   const k2 = 1 + BREATH_GAIN
   for (let j = 0; j < h; j++) {
+    // Yield between row batches so texture preparation cannot block scrolling.
+    if (j % 8 === 0) await new Promise<void>(resolve => setTimeout(resolve, 0))
     const v = (j + 0.5) / w
     for (let i = 0; i < w; i++) {
       const u = (i + 0.5) / w
@@ -342,12 +344,13 @@ function grainTile() {
 
 // Share expensive painted layers across the four cards. Bound the cache so
 // resizing does not retain an unbounded collection of canvas textures.
-const layerCache = new Map<number, { field: ReturnType<typeof buildField>; grid: HTMLCanvasElement; halo: HTMLCanvasElement }>()
+type ChartLayers = { field: Awaited<ReturnType<typeof buildField>>; grid: HTMLCanvasElement; halo: HTMLCanvasElement }
+const layerCache = new Map<number, Promise<ChartLayers>>()
 function getLayers(width: number) {
   const resolution = Math.min(400, Math.max(160, Math.ceil(width / 20) * 20))
   let layers = layerCache.get(resolution)
   if (!layers) {
-    layers = { field: buildField(resolution, 11), grid: buildGrid(resolution), halo: buildHalo(resolution) }
+    layers = buildField(resolution, 11).then(field => ({ field, grid: buildGrid(resolution), halo: buildHalo(resolution) }))
     layerCache.set(resolution, layers)
     if (layerCache.size > 4) layerCache.delete(layerCache.keys().next().value!)
   }
@@ -554,11 +557,18 @@ export function PeakChart({
     if (backdrop && !grain) setGrain(grainTile())
   }, [backdrop, grain])
 
+  const [painted, setPainted] = React.useState<{ width: number; layers: ChartLayers } | null>(null)
+  React.useEffect(() => {
+    let alive = true
+    getLayers(width).then(layers => { if (alive) setPainted({ width, layers }) })
+    return () => { alive = false }
+  }, [width])
+
   // the render loop
   React.useEffect(() => {
     const canvas = canvasRef.current
     const card = cardRef.current
-    if (!canvas || !card) return
+    if (!canvas || !card || painted?.width !== width) return
     const ctx = canvas.getContext("2d")
     if (!ctx) return
     const L = live.current
@@ -575,7 +585,7 @@ export function PeakChart({
     canvas.style.top = `${-byc}px`
     canvas.style.width = `${canvas.width / dpr}px`
     canvas.style.height = `${canvas.height / dpr}px`
-    const { field: { rest: field, lift: bright }, grid, halo } = getLayers(width)
+    const { field: { rest: field, lift: bright }, grid, halo } = painted.layers
     const tLand = (frac: number) => T_DRAW0 + T_DRAW * inverseEase(frac)
 
     let clock = reduce ? T_REST + 0.01 : 0
@@ -789,7 +799,7 @@ export function PeakChart({
       if (raf) cancelAnimationFrame(raf)
       L.kick = () => {}
     }
-  }, [width, u])
+  }, [width, u, painted])
 
   // close the dropdown on outside press and Escape
   React.useEffect(() => {

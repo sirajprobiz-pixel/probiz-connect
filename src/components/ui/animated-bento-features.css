@@ -1,0 +1,8 @@
+@config "../../../tailwind.bento.config.cjs";
+@tailwind utilities;
+.capabilities-bento .bf-root { border-radius:24px; }
+.capabilities-bento .bf-root p { font-size:16px; line-height:1.7; }
+.capabilities-bento .bf-root h3 { font-size:20px; }
+.capabilities-bento-note { font-size:14px; line-height:1.6; color:#536983; text-align:center; padding:0 24px 28px; }
+
+@media(prefers-reduced-motion:reduce) { .capabilities-bento .bf-root * { transition:none !important; animation:none !important; } }

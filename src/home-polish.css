@@ -1,5 +1,5 @@
 /* Homepage media and compact editorial layout. */
-#hero .hero-parallax-plate { top:0; height:100%; z-index:-1; container-type:size; background:#112a4a url("./assets/hero.png") center / cover no-repeat; }
+#hero .hero-parallax-plate { top:0; height:100%; z-index:-1; container-type:size; background:#112a4a url("./assets/hero-truck.png") center / cover no-repeat; }
 #hero-background-video { position:absolute; left:50%; top:50%; width:100cqh; height:100cqw; max-width:none; object-fit:cover; transform:translate(-50%,-50%) rotate(-90deg); opacity:0; transition:opacity .7s ease; }
 #hero-background-video.is-ready { opacity:1; }
 #hero .hero-parallax-plate::after { background:linear-gradient(180deg,#06183199 0%,#071c3933 45%,#07182acc 100%); }
@@ -83,3 +83,36 @@
 #testimonials .author-role { font-size:12px; line-height:1.5; }
 #testimonials .testimonial-photo-note { margin-top:22px; color:#717784; font-size:11px; line-height:1.6; }
 @media (max-width:640px) { #testimonials .testimonial-portrait { width:54px; height:54px; flex-basis:54px; } }
+
+/* The supplied platform artwork accompanies concrete business benefits. */
+.business-benefits-intro { max-width:720px; margin:24px 0 32px; font-size:16px; line-height:1.75; color:#61758e; }
+.business-benefits-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); align-items:center; gap:clamp(24px,4vw,56px); }
+.platform-mockup { margin:0; overflow:hidden; border-radius:20px; }
+.platform-mockup img { display:block; width:100%; height:auto; }
+#testimonials .testimonials-grid { grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:0; gap:16px; }
+#testimonials .testimonial-card { padding:24px; min-height:0; height:100%; gap:24px; }
+.business-benefit-copy { font-size:16px; line-height:1.7; color:#334b68; }
+@media (max-width:1000px) { .business-benefits-layout { grid-template-columns:1fr; } .platform-mockup { width:100%; max-width:580px; margin:0 auto; } }
+@media (max-width:640px) { #testimonials .testimonials-grid { grid-template-columns:1fr; } }
+
+/* Keep the primary message centered directly below the navigation. */
+#hero .hero-title-block { text-align:center; width:100%; margin:clamp(12px,2vh,24px) 0 0; padding-block:clamp(16px,3vh,36px); flex-shrink:0; position:relative; z-index:2; }
+#hero-title { display:flex; justify-content:center; gap:.2em; font-size:clamp(36px,8.6vw,160px); line-height:1.05; font-family:inherit; font-weight:500; letter-spacing:-.02em; }
+.hero-platform-subheading { position:relative; z-index:2; width:100%; text-align:center; flex-shrink:0; margin:auto auto 0; transform:translateY(150px); max-width:850px; font-size:clamp(18px,2.3vw,34px); line-height:1.4; font-family:inherit; font-weight:500; letter-spacing:-.02em; text-wrap:balance; padding-inline:12px; }
+#hero .hero-bottom-row { margin-top:0; justify-content:space-between; }
+#hero .collection-slider { width:19rem; }
+#hero .collection-img { width:5.25rem; height:5.25rem; }
+.workday-art:has(img[src*="b2b"]) img { height:450px; max-height:60vw; }
+#testimonials .benefit-heading { font-size:clamp(18px,1.6vw,24px); line-height:1.25; font-weight:600; color:#142d4b; margin:0; }
+#testimonials .testimonial-card { justify-content:flex-start; gap:16px; }
+@media (max-width:640px) { #hero .hero-title-block { padding-inline:16px; } #hero-title { font-size:8.5vw; } .hero-platform-subheading { margin-top:auto; margin-bottom:0; padding-inline:24px; } .workday-art:has(img[src*="b2b"]) img { height:auto; max-height:none; aspect-ratio:1; } }
+
+/* Give the three technology highlights equal space. */
+@media (min-width:1001px) { #facilities .facilities-grid { grid-template-columns:minmax(240px,.8fr) minmax(0,2fr); } }
+#facilities .court-tile { min-width:0; }
+#facilities .court-desc { font-size:14px; }
+
+.hero-platform-tagline { margin:0; text-align:left; font-family:"Onest",system-ui,sans-serif; font-size:clamp(28px,3.2vw,48px); font-weight:600; letter-spacing:-.04em; line-height:1.16; text-transform:none; color:#fff; text-shadow:0 2px 14px #06183140; -webkit-font-smoothing:antialiased; }
+
+.hero-platform-tagline > span { display:block; }
+.hero-platform-subheading > span { display:inline-block; }

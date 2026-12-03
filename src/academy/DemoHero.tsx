@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { animate, motion, useInView, useReducedMotion } from "framer-motion";
 import { CalendarDays, Check, Layers, Package, ShoppingBag, Users, Activity, Play, Sparkles } from "lucide-react";
 import "./demo-hero.css";
+import { useAnimationActivity } from "../hooks/use-animation-activity";
 
 const views = [
   { name: "Sales", title: "Sales Connect", subtitle: "See every order. Find your next opportunity.", metric: "Orders processed", value: 128, suffix: "", second: "Sales territories", secondValue: "08", chart: "Order activity", bars: [32,49,40,67,54,78,69,88,76,96], label: "Order visibility", detail: "Track orders, stock, and sales performance.", icon: ShoppingBag },
@@ -22,13 +23,15 @@ function DemoNumber({ value }: { value: number }) {
   return <span ref={ref}>{count}</span>;
 }
 export function DemoHero() {
+  const sceneRef = useRef<HTMLElement>(null);
+  const sceneActive = useAnimationActivity(sceneRef);
   const [active, setActive] = useState(0);
   const reduced = useReducedMotion();
   const view = views[active];
   const Icon = view.icon;
   const enter = { initial: reduced ? false as const : { opacity: 0, y: 28 }, animate: { opacity: 1, y: 0 }, transition: { duration: .8, ease: [.22, 1, .36, 1] as const } };
   function goToPlanner() { document.getElementById("demo-planner-title")?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" }); }
-  return <section className="bd-hero" aria-labelledby="bd-title">
+  return <section ref={sceneRef} data-motion-active={sceneActive} className="bd-hero" aria-labelledby="bd-title">
     <div className="bd-ambient" aria-hidden="true" />
     <div className="bd-hero-main">
       <motion.div className="bd-copy" {...enter}>

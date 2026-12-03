@@ -60,3 +60,5 @@
 @media(prefers-reduced-motion:reduce) { .workday-copy,.workday-art img { animation:none; } .workday-tabs button,.onboarding-step summary span { transition:none; } }
 /* The new walkthrough replaces the previous overlap between these sections. */
 #home-workday-root + #facilities { margin-top:12px; }
+
+.workday-loading { min-height:580px; display:grid; place-items:center; margin-top:12px; border-radius:24px; background:#09090b; color:#a1a1aa; font-size:14px; }

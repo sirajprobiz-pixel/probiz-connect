@@ -1,7 +1,9 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { useAnimationActivity } from "../hooks/use-animation-activity";
 import { Link } from "react-router-dom";
+import { LiquidAccordion } from "../components/ui/liquid-glass-accordion";
 import { motion, useReducedMotion } from "framer-motion";
-import { Mail, Phone, MapPin, Copy, Check, Plus, Send, CalendarDays, Sparkles, Network, Headphones, MessageCircle } from "lucide-react";
+import { Mail, Phone, MapPin, Copy, Check, Send, CalendarDays, Sparkles, Network, Headphones, MessageCircle } from "lucide-react";
 import { useEnquiryEmail } from "../hooks/use-enquiry-email";
 import brandLogo from "../assets/bgless1.png";
 import "./contact-experience.css";
@@ -16,10 +18,13 @@ const questions = [
 
 export function ContactPage({ initialInterest }: { initialInterest: string }) {
   const reduced = useReducedMotion();
+  const signalRef = useRef<HTMLDivElement>(null);
+  const signalActive = useAnimationActivity(signalRef);
+  const demoArtRef = useRef<HTMLDivElement>(null);
+  const demoArtActive = useAnimationActivity(demoArtRef);
   const [topic, setTopic] = useState(initialInterest);
   const enquiry = useEnquiryEmail();
   const [copyStatus, setCopyStatus] = useState("");
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
   const reveal = { initial: reduced ? false as const : { opacity: 0, y: 26 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: .12 }, transition: { duration: .65, ease: [.22, 1, .36, 1] as const } };
 
   async function copyEmail() {
@@ -40,7 +45,7 @@ export function ContactPage({ initialInterest }: { initialInterest: string }) {
         <div className="ct-hero-actions"><a href="#contact-enquiry-form" onClick={event => { event.preventDefault(); document.getElementById("contact-enquiry-form")?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" }); }} className="ct-button ct-button-white"><MessageCircle size={18} aria-hidden="true" /> Let’s talk business</a><Link to="/book-a-demo" className="ct-text-link">Explore a demo</Link></div>
         <div className="ct-hero-bottom"><span>SALES. PEOPLE. PARTNERS.</span><span>ALL CONNECTED.</span></div>
       </motion.div>
-      <motion.div className="ct-signal" {...reveal} transition={{ duration: .9, delay: reduced ? 0 : .15 }} aria-hidden="true">
+      <motion.div ref={signalRef} data-motion-active={signalActive} className="ct-signal" {...reveal} transition={{ duration: .9, delay: reduced ? 0 : .15 }} aria-hidden="true">
         <div className="ct-signal-ring ct-signal-ring-a" /><div className="ct-signal-ring ct-signal-ring-b" /><div className="ct-signal-ring ct-signal-ring-c" />
         <svg className="ct-signal-lines" viewBox="0 0 500 500"><path d="M250 250L95 120M250 250L405 155M250 250L105 375M250 250L390 370" /><path className="ct-signal-flow" d="M95 120L250 250L390 370M105 375L250 250L405 155" /></svg>
         <div className="ct-signal-core"><img src={brandLogo} alt="" /><span>PROBIZ CONNECT</span></div>
@@ -80,8 +85,8 @@ export function ContactPage({ initialInterest }: { initialInterest: string }) {
       </motion.form>
     </section>
 
-    <motion.section className="ct-demo" {...reveal} aria-labelledby="ct-demo-title"><div className="ct-demo-art" aria-hidden="true"><CalendarDays /><span>Let’s make time<br />for your next move.</span></div><div><span className="ct-eyebrow">SEE THE POSSIBILITIES</span><h2 id="ct-demo-title">Less imagining.<br />More <span>“that’s what we need.”</span></h2><p>Take a closer look at how Probiz connects your sales, field teams, dealers, and partners.</p><Link className="ct-button ct-button-blue" to="/book-a-demo">Book a product demo</Link></div></motion.section>
+    <motion.section className="ct-demo" {...reveal} aria-labelledby="ct-demo-title"><div ref={demoArtRef} data-motion-active={demoArtActive} className="ct-demo-art" aria-hidden="true"><CalendarDays /><span>Let’s make time<br />for your next move.</span></div><div><span className="ct-eyebrow">SEE THE POSSIBILITIES</span><h2 id="ct-demo-title">Less imagining.<br />More <span>“that’s what we need.”</span></h2><p>Take a closer look at how Probiz connects your sales, field teams, dealers, and partners.</p><Link className="ct-button ct-button-blue" to="/book-a-demo">Book a product demo</Link></div></motion.section>
 
-    <section className="ct-faq" aria-labelledby="ct-faq-title"><motion.div {...reveal}><span className="ct-eyebrow">BEFORE WE SAY HELLO</span><h2 id="ct-faq-title">A few things<br /><span>you might wonder.</span></h2><p>Still have a question? We’re just an email away.</p></motion.div><motion.div {...reveal} className="ct-faq-list">{questions.map(([question, answer], i) => <div className={`ct-faq-item ${openFaq === i ? "is-open" : ""}`} key={question}><h3><button type="button" id={`ct-question-${i}`} aria-expanded={openFaq === i} aria-controls={`ct-answer-${i}`} onClick={() => setOpenFaq(openFaq === i ? null : i)}>{question}<Plus size={20} aria-hidden="true" /></button></h3><div id={`ct-answer-${i}`} role="region" aria-labelledby={`ct-question-${i}`} className="ct-faq-answer" hidden={openFaq !== i}><p>{answer}</p></div></div>)}</motion.div></section>
+    <section className="ct-faq" aria-labelledby="ct-faq-title"><motion.div {...reveal}><span className="ct-eyebrow">BEFORE WE SAY HELLO</span><h2 id="ct-faq-title">A few things<br /><span>you might wonder.</span></h2><p>Still have a question? We’re just an email away.</p></motion.div><motion.div {...reveal} className="ct-faq-list"><LiquidAccordion items={questions.map(([question, answer]) => ({ question, answer }))} defaultOpen={0} sound={false} /></motion.div></section>
   </div>;
 }

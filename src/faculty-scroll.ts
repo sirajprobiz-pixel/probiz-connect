@@ -9,6 +9,7 @@ const next = document.querySelector<HTMLButtonElement>("#coach-next")!;
 const hint = section.querySelector<HTMLElement>(".coaches-hint")!;
 const desktop = matchMedia("(min-width:1024px) and (min-height:720px) and (prefers-reduced-motion:no-preference)");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+let onScreen = false;
 let pinned = false;
 let distance = 0;
 let position = 0;
@@ -16,6 +17,7 @@ let frame = 0;
 const clamp = (value: number) => Math.max(0, Math.min(distance, value));
 function update() {
   frame = 0;
+  if (location.pathname !== "/") return;
   position = clamp(pinned ? -section.getBoundingClientRect().top : viewport.scrollLeft);
   if (pinned) track.style.transform = `translate3d(${-position}px,0,0)`;
   progress.style.transform = `scaleX(${distance ? position / distance : 1})`;
@@ -23,9 +25,10 @@ function update() {
   next.disabled = position >= distance - 1;
 }
 function schedule() {
-  if (!frame) frame = requestAnimationFrame(update);
+  if (location.pathname === "/" && onScreen && !frame) frame = requestAnimationFrame(update);
 }
 function measure() {
+  if (location.pathname !== "/") return;
   const wasPinned = pinned;
   distance = Math.max(0, track.scrollWidth - viewport.clientWidth);
   pinned = desktop.matches && distance > 1;
@@ -71,6 +74,8 @@ viewport.addEventListener("wheel", event => {
 window.addEventListener("scroll", schedule, { passive: true });
 viewport.addEventListener("scroll", schedule, { passive: true });
 window.addEventListener("resize", measure);
+window.addEventListener("baseline:navigate", measure);
+new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; if (onScreen) schedule(); }, { rootMargin: "400px" }).observe(section);
 desktop.addEventListener("change", measure);
 new ResizeObserver(measure).observe(viewport);
 new ResizeObserver(measure).observe(track);

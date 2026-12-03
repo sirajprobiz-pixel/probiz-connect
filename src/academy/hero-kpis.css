@@ -1,0 +1,11 @@
+.remaining-hero-kpis { grid-column:1/-1; grid-row:2; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; padding-top:28px; border-top:1px solid #ffffff26; }
+.remaining-hero-kpis article { position:relative; min-width:0; padding:24px; border-radius:18px; background:linear-gradient(145deg,#ffffff10,#ffffff05); border:1px solid #ffffff24; }
+.remaining-hero-kpis svg { position:absolute; right:24px; top:26px; color:#a8caff; }
+.remaining-hero-kpis strong { display:block; font-size:clamp(28px,3.1vw,44px); font-weight:500; line-height:1.1; letter-spacing:-.035em; padding-right:32px; font-variant-numeric:tabular-nums; }
+.ac-hero .remaining-hero-kpis h2 { margin:20px 0 10px; font-size:18px; font-weight:500; line-height:1.3; }
+.ac-hero .remaining-hero-kpis p { color:#c7daf4; font-size:14px; line-height:1.65; }
+.remaining-hero-sr { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+@media(prefers-reduced-motion:no-preference) { .remaining-hero-kpis.is-visible article { animation:remaining-kpi-enter .65s cubic-bezier(.22,1,.36,1) var(--hero-kpi-delay) both; }.remaining-hero-kpis.is-visible svg { animation:remaining-kpi-icon .9s ease var(--hero-kpi-delay) both; } }
+@keyframes remaining-kpi-enter { from { opacity:0; transform:translate3d(0,22px,0); } to { opacity:1; transform:translate3d(0,0,0); } }
+@keyframes remaining-kpi-icon { from { transform:scale(.7) rotate(-10deg); } to { transform:scale(1) rotate(0); } }
+@media(max-width:700px) { .remaining-hero-kpis { grid-row:3; grid-template-columns:1fr; } .remaining-hero-kpis article { padding:22px; } }

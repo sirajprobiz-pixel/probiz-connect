@@ -87,7 +87,7 @@ export function Marquee({
   const wrap = (v: number) => ((v % length) - length) % length;
 
   useAnimationFrame((_, delta) => {
-    if (reduce || length <= gap || !onScreen.current || drag.current) return;
+    if (reduce || document.hidden || length <= gap || !onScreen.current || drag.current) return;
     // Ease toward the target speed over ~200ms rather than snapping to it.
     const target =
       focused.current || (hovered.current && onHover === "pause")

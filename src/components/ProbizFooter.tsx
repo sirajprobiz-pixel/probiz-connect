@@ -34,9 +34,6 @@ export function ProbizFooter() {
       ], cta: { label: "Book a demo", href: "/book-a-demo" } },
       { title: "Company", links: [
         { label: "About", href: "/about" },
-        { label: "Why Probiz Connect", href: "/why-probiz" },
-        { label: "Our Team", href: "/team" },
-        { label: "Brochure", href: "/brochure" },
         { label: "Blogs", href: "https://blogsbyprobiz.vercel.app/probiz-connect/blogs" },
         { label: "Contact", href: "/contact" },
       ], cta: { label: "Let’s talk", href: "tel:+919916199499" } },

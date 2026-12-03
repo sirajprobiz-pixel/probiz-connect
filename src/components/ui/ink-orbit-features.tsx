@@ -8,6 +8,7 @@
 // No dependencies, no assets. React is the only import.
 
 import React from "react"
+import { useAnimationActivity } from "../../hooks/use-animation-activity"
 import brandLogo from "../../assets/bgless1.png"
 
 export type InkFeatureCopy = { title: string; description: string }
@@ -160,9 +161,11 @@ export default function InkOrbitFeatures({
   }, [theme])
 
   const [featRef, featIn] = useInView(0.12)
+  const sceneRef = React.useRef<HTMLDivElement>(null)
+  const sceneActive = useAnimationActivity(sceneRef)
 
   return (
-    <div className={"ib-root " + className} data-theme={dark ? "dark" : "light"} style={style}>
+    <div ref={sceneRef} data-active={sceneActive} className={"ib-root " + className} data-theme={dark ? "dark" : "light"} style={style}>
       <style>{IB_CSS}</style>
       <div className="ib-shell">
         <section className="ib-sec" aria-labelledby={uid + "feat"}>
@@ -172,8 +175,8 @@ export default function InkOrbitFeatures({
               <Title text={F.title} />
             </div>
             <div className="ib-bento">
-              <FlowCard brand={brand} features={F} uid={uid} reduced={reduced} inView={featIn} />
-              <IntegrationsCard copy={F.integrations} reduced={reduced} />
+              <FlowCard brand={brand} features={F} uid={uid} reduced={reduced} inView={sceneActive} />
+              <IntegrationsCard copy={F.integrations} reduced={reduced} inView={sceneActive} />
               <InsightsCard copy={F.insights} uid={uid} reduced={reduced} />
             </div>
           </div>
@@ -472,14 +475,14 @@ function FlowCard({ brand, features, uid, reduced, inView }: { brand: string; fe
   )
 }
 
-function IntegrationsCard({ copy, reduced }: { copy: InkFeatures["integrations"]; reduced: boolean }) {
+function IntegrationsCard({ copy, reduced, inView }: { copy: InkFeatures["integrations"]; reduced: boolean; inView: boolean }) {
   const [hover, setHover] = React.useState(-1)
   const [auto, setAuto] = React.useState(0)
   React.useEffect(() => {
-    if (reduced || hover >= 0) return
+    if (reduced || !inView || hover >= 0) return
     const t = setInterval(() => setAuto((a) => (a + 1) % 4), 1700)
     return () => clearInterval(t)
-  }, [reduced, hover])
+  }, [reduced, hover, inView])
   const on = hover >= 0 ? hover : reduced ? -1 : auto
   const tiles = [
     { x: 66, y: 34 },
@@ -639,6 +642,7 @@ const IB_CSS = `
 @container (min-width:560px){.ib-wide-copy{grid-template-columns:1fr 1fr}.ib-wide-copy>div:last-child{justify-self:end;text-align:left}}
 .ib-flow{stroke:var(--ib-line-strong);fill:none;stroke-width:1.2;transition:stroke .3s}
 .ib-flow-on{stroke:var(--ib-ink)}
+.ib-root[data-active="false"] .ib-dash,.ib-root[data-active="false"] .ib-presence,.ib-root[data-active="false"] .ib-glow,.ib-root[data-active="false"] .ib-sheet-new{animation-play-state:paused}
 .ib-dash{stroke-dasharray:3 4;animation:ib-dash 1.2s linear infinite}
 .ib-pkt{fill:var(--ib-ink)}
 .ib-node{fill:var(--ib-raise);stroke:var(--ib-line-strong);transition:stroke .3s,transform .3s}

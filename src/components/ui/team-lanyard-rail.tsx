@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useAnimationActivity } from "../../hooks/use-animation-activity";
 import probizMark from "../../assets/bgless1.png";
 import "./team-lanyard-rail.css";
 
@@ -280,6 +281,7 @@ export function TeamLanyardRail({
   const uid = React.useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const count = items.length;
   const stageRef = React.useRef(null as HTMLDivElement | null);
+  const sceneActive = useAnimationActivity(stageRef, "180px");
   const slots = React.useRef([] as (HTMLDivElement | null)[]);
   const swings = React.useRef([] as (HTMLSpanElement | null)[]);
   const straps = React.useRef([] as (HTMLSpanElement | null)[]);
@@ -302,8 +304,8 @@ export function TeamLanyardRail({
   const active = valid(activeProp !== undefined ? activeProp : innerActive);
   const flipped = valid(flippedProp !== undefined ? flippedProp : innerFlipped);
   const geo = React.useMemo(() => geometry(size.W, items), [size.W, items]);
-  const live = React.useRef({ active, flipped, size, geo, reduced, count, carouselIndex: 0, cyclic: false, activeControlled: false, flippedControlled: false });
-  live.current = { ...live.current, active, flipped, size, geo, reduced, count, activeControlled: activeProp !== undefined, flippedControlled: flippedProp !== undefined };
+  const live = React.useRef({ active, flipped, size, geo, reduced, count, sceneActive, carouselIndex: 0, cyclic: false, activeControlled: false, flippedControlled: false });
+  live.current = { ...live.current, active, flipped, size, geo, reduced, count, sceneActive, activeControlled: activeProp !== undefined, flippedControlled: flippedProp !== undefined };
   const callbacks = React.useRef({ onActiveChange, onFlippedChange });
   callbacks.current = { onActiveChange, onFlippedChange };
 
@@ -397,6 +399,7 @@ export function TeamLanyardRail({
   const step = React.useCallback((now: number) => {
     const s = sim.current;
     const L = live.current;
+    if (!L.sceneActive || document.hidden) { s.raf = 0; s.last = 0; return; }
     const n = L.count;
     const g = L.geo;
     const { width, carousel } = L.size;
@@ -535,7 +538,7 @@ export function TeamLanyardRail({
   const kick = React.useCallback(() => {
     const s = sim.current;
     if (live.current.reduced) { cancelAnimationFrame(s.raf); s.raf = 0; snap(); return; }
-    if (!s.raf) { s.last = 0; s.raf = requestAnimationFrame(step); }
+    if (!s.raf && live.current.sceneActive && !document.hidden) { s.last = 0; s.raf = requestAnimationFrame(step); }
   }, [snap, step]);
 
   const impulse = React.useCallback((i: number, amount: number) => {
@@ -586,14 +589,19 @@ export function TeamLanyardRail({
 
   React.useEffect(() => { if (reduced) kick(); }, [reduced, kick]);
 
+  React.useEffect(() => {
+    if (sceneActive) kick();
+    else { cancelAnimationFrame(sim.current.raf); sim.current.raf = 0; sim.current.last = 0; }
+  }, [sceneActive, kick]);
+
   const swayed = React.useRef(false);
   const ready = size.width > 0;
   React.useEffect(() => {
-    if (!ready || reduced || swayed.current) return;
+    if (!ready || reduced || !sceneActive || swayed.current) return;
     const timers = Array.from({ length: count }, (_, i) => window.setTimeout(() => impulse(i, (i % 2 ? -1 : 1) * (30 - (i % 4) * 3)), 60 + i * 70));
     const done = window.setTimeout(() => { swayed.current = true; }, 80 + count * 70);
     return () => { timers.forEach((t) => window.clearTimeout(t)); window.clearTimeout(done); };
-  }, [ready, reduced, count, impulse]);
+  }, [ready, reduced, sceneActive, count, impulse]);
 
   React.useEffect(() => () => { cancelAnimationFrame(sim.current.raf); sim.current.raf = 0; }, []);
 
@@ -615,7 +623,7 @@ export function TeamLanyardRail({
   const stop = React.useCallback(() => setPlaying(false), []);
 
   React.useEffect(() => {
-    if (!playing || reduced || count === 0 || !ready) return;
+    if (!playing || reduced || !sceneActive || count === 0 || !ready) return;
     let timer = 0;
     function front(index: number) {
       setActive(index);
@@ -628,7 +636,7 @@ export function TeamLanyardRail({
     const current = live.current.active;
     timer = current === null ? window.setTimeout(() => front(0), FIRST_DELAY) : window.setTimeout(() => flip(current), FLIP_DELAY);
     return () => window.clearTimeout(timer);
-  }, [playing, reduced, count, ready, interval, setActive, setFlipped]);
+  }, [playing, reduced, sceneActive, count, ready, interval, setActive, setFlipped]);
 
   React.useEffect(() => {
     if (flipped === null) return;
@@ -842,6 +850,7 @@ export function TeamLanyardRail({
     <section
       {...rest}
       data-slot="team-lanyard-rail"
+      data-scene-active={sceneActive}
       data-mode={size.carousel ? "carousel" : "rail"}
       data-active={active ?? ""}
       data-flipped={flipped ?? ""}

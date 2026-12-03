@@ -1,0 +1,8 @@
+.home-services { margin-top:12px; border-radius:var(--radius-card-lg); overflow:clip; }
+.home-services-intro { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:40px; padding:clamp(32px,5vw,72px) clamp(24px,4vw,64px); background:#eef3fa; color:#142d4b; }
+.home-services-intro span { font-size:14px; color:#536983; }
+.home-services-intro h2 { font-size:clamp(32px,3.5vw,54px); line-height:1.08; letter-spacing:-.04em; margin:20px 0 0; font-weight:500; }
+.home-services-intro h3 { font-size:20px; line-height:1.35; font-weight:500; }
+.home-services-intro p { margin:16px 0; font-size:16px; line-height:1.75; color:#536983; }
+.home-services-intro a { font-size:16px; color:#174f9f; text-decoration:underline; text-underline-offset:5px; }
+@media(max-width:900px) { .home-services-intro { grid-template-columns:1fr; gap:24px; } }

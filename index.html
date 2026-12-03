@@ -1794,26 +1794,23 @@
     <!-- 1. HERO SECTION -->
     <section class="hero-section" id="hero">
       <div class="hero-parallax-plate" id="hero-plate" aria-hidden="true">
-        <video id="hero-background-video" muted loop playsinline preload="metadata" tabindex="-1">
-          <source src="/src/assets/hero.mp4" type="video/mp4" />
-        </video>
+
       </div>
-      <button type="button" class="hero-video-toggle" id="hero-video-toggle" aria-controls="hero-background-video" aria-label="Pause background video" aria-pressed="false" hidden>Pause video</button>
 
       <!-- Transparent Header -->
       <header class="site-header">
         <nav class="left-nav">
-          <a href="/solutions">Our Solutions</a>
-          <a href="/features/integrations">Integrations</a>
+          <a href="/solutions" data-hero-intro>Our Solutions</a>
+          <a href="/features/integrations" data-hero-intro>Integrations</a>
         </nav>
 
         <a class="brand-center" href="/" aria-label="Probiz Connect home">
           <img src="/src/assets/bgless1.png" alt="" width="30" height="30" style="object-fit:contain;flex-shrink:0" />
-          <span>Probiz Connect</span>
+          <span data-hero-intro>Probiz Connect</span>
         </a>
 
         <div class="right-nav">
-          <a class="book-btn-text" id="header-book-btn" href="/book-a-demo">Book a Demo</a>
+          <a class="book-btn-text" id="header-book-btn" data-hero-intro href="/book-a-demo">Book a Demo</a>
           <button class="burger-btn" id="burger-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu-overlay">
             <div class="burger-bars">
               <span class="burger-bar"></span>
@@ -1832,24 +1829,22 @@
         </h1>
       </div>
 
+      <p class="hero-platform-subheading"><span data-hero-intro>AI-Powered eB2B Cloud Platform for CPGs.</span></p>
+
       <!-- Bottom Row -->
       <div class="hero-bottom-row">
-        <div class="hero-tagline" id="hero-tagline">
-          <div class="clip-line"><span class="clip-inner">Digitise. Automate.</span></div><br/>
-          <div class="clip-line"><span class="clip-inner">Optimise.</span></div>
-        </div>
-
+        <p class="hero-platform-tagline"><span data-hero-intro>Digitise.</span><span data-hero-intro>Optimise.</span><span data-hero-intro>Automate.</span></p>
         <div class="hero-right-cluster">
           <!-- Collection Slider -->
           <div class="collection-slider glass-card inview-item" id="hero-collection-slider">
             <div class="collection-card" id="collection-card-inner">
               <img
-                src="/src/assets/sales1.png"
+                src="/src/assets/b2b.png"
                 alt="Probiz Connect business platform illustration"
                 class="collection-img"
                 id="col-img"
               />
-              <div class="collection-meta">
+              <div class="collection-meta" data-hero-intro>
                 <div class="collection-brand" id="col-brand">Sales Connect</div>
                 <div class="collection-title" id="col-title">Sales & Distribution</div>
                 <a href="/features/sales-connect" class="collection-cta" id="col-cta">Explore solutions &rarr;</a>
@@ -1863,175 +1858,16 @@
             </div>
           </div>
 
-          <!-- Membership Card -->
-          <article class="membership-card glass-card inview-item" id="hero-membership-card">
-            <div class="membership-left">
-              <div class="membership-val">10+</div>
-              <div class="avatar-stack">
-                <div class="avatar-circle" style="background:#5790e6;"></div>
-                <div class="avatar-circle" style="background:#c2e029;"></div>
-                <div class="avatar-circle" style="background:#0b6e97;"></div>
-                <div class="avatar-circle" style="background:#ffffff;"></div>
-              </div>
-              <div class="membership-caption">Happy clients</div>
-            </div>
-            <img
-              src="/src/assets/sales2.png"
-              alt="Sales specialist explaining business growth and performance"
-              class="membership-photo"
-              loading="lazy"
-            />
-          </article>
+
         </div>
       </div>
     </section>
 
     <div id="trusted-companies-root"></div>
 
-    <!-- 2. TRUST SECTION -->
-    <section class="trust-section" id="trust" aria-labelledby="trust-title">
-      <div class="trust-copy">
-        <div class="trust-top-row">
-          <div class="percent-badge"><span class="big-p">360°</span><span class="caption-p">Visibility &amp; control</span></div>
-          <span class="eyebrow dark">Built around your business</span>
-        </div>
-      <h2 id="trust-title">
-        <div class="ghost-row">
-          <div class="clip-word-ghost ghost-word" id="gw-1"><span class="clip-inner">AI-powered</span></div>
-          <div class="clip-word-ghost ghost-word" id="gw-2"><span class="clip-inner">Sales &</span></div>
-        </div>
-        <div class="ghost-row">
-          <div class="clip-word-ghost ghost-word ink" id="gw-3"><span class="clip-inner">Distribution</span></div>
-          <div class="clip-word-ghost ghost-word" id="gw-4"><span class="clip-inner">Platform</span></div>
-        </div>
-      </h2>
+    <div id="home-services-root"></div>
 
-        <article class="badge-card">
-          <h3>Carefully crafted for SMEs in India</h3>
-          <p>A SaaS solution for consumer goods brands to digitise, automate, and optimise B2B sales with retailers, distributors, and sales teams.</p>
-        </article>
-        <a class="home-extras-link" href="/solutions">Find your solution <span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="trust-showcase">
-      <figure class="coach-card inview-item" id="coach-card">
-        <img
-          src="/src/assets/sales1.png"
-          alt="Business-to-business sales and customer relationships"
-          class="coach-photo"
-          id="coach-img"
-          loading="lazy"
-        />
-        <figcaption class="coach-caption">
-          <div class="coach-name" id="coach-name">Sales Connect</div>
-          <div class="coach-role" id="coach-role">Sales & Distribution Management</div>
-        </figcaption>
-      </figure>
 
-      <div class="trust-controls">
-        <button class="arrow-btn outline" id="trust-prev" aria-label="Previous solution">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="transform: scaleX(-1);">
-            <path d="M5 12h14M13 6l6 6-6 6"/>
-          </svg>
-        </button>
-
-        <div class="carousel-dots dark" id="trust-dots">
-          <button class="active" aria-label="Solution 1"><span class="dot-pill"></span></button>
-          <button aria-label="Solution 2"><span class="dot-pill"></span></button>
-          <button aria-label="Solution 3"><span class="dot-pill"></span></button>
-          <button aria-label="Solution 4: Partner Connect"><span class="dot-pill"></span></button>
-        </div>
-
-        <button class="arrow-btn solid" id="trust-next" aria-label="Next solution">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-            <path d="M5 12h14M13 6l6 6-6 6"/>
-          </svg>
-        </button>
-      </div>
-      </div>
-    </section>
-
-    <!-- 3. PROGRAMS SECTION -->
-    <section class="programs-section" id="programs">
-      <div class="eyebrow dark">
-        <span class="eyebrow-dot"></span>
-        <span>Our solutions</span>
-      </div>
-
-      <h2 class="programs-title" id="programs-title">
-        <div class="clip-line"><span class="clip-inner">Built for</span></div><br/>
-        <div class="clip-line"><span class="clip-inner">business growth</span></div>
-      </h2>
-
-      <ul class="programs-list">
-        <li>
-          <a href="/features/sales-connect" class="program-row inview-item">
-            <div class="program-inner">
-              <span class="program-idx">01</span>
-              <div class="program-info">
-                <div class="program-name">Sales Connect</div>
-                <div class="program-desc">Real-time order processing, inventory tracking, and powerful analytics.</div>
-              </div>
-              <div class="program-arrow-btn">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                  <path d="M5 12h14M13 6l6 6-6 6"/>
-                </svg>
-              </div>
-            </div>
-          </a>
-        </li>
-
-        <li>
-          <a href="/features/dealer-connect" class="program-row inview-item">
-            <div class="program-inner">
-              <span class="program-idx">02</span>
-              <div class="program-info">
-                <div class="program-name">Dealer Connect</div>
-                <div class="program-desc">Bring dealers and distributors onto one unified platform.</div>
-              </div>
-              <div class="program-arrow-btn">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                  <path d="M5 12h14M13 6l6 6-6 6"/>
-                </svg>
-              </div>
-            </div>
-          </a>
-        </li>
-
-        <li>
-          <a href="/features/employee-connect" class="program-row inview-item">
-            <div class="program-inner">
-              <span class="program-idx">03</span>
-              <div class="program-info">
-                <div class="program-name">Employee Connect</div>
-                <div class="program-desc">Empower field sales teams with mobile tools and smart routes.</div>
-              </div>
-              <div class="program-arrow-btn">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                  <path d="M5 12h14M13 6l6 6-6 6"/>
-                </svg>
-              </div>
-            </div>
-          </a>
-        </li>
-
-        <li>
-          <a href="/features/partner-connect" class="program-row inview-item">
-            <div class="program-inner">
-              <span class="program-idx">04</span>
-              <div class="program-info">
-                <div class="program-name">Partner Connect</div>
-                <div class="program-desc">Build partner loyalty with rewards and stronger engagement.</div>
-              </div>
-              <div class="program-arrow-btn">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                  <path d="M5 12h14M13 6l6 6-6 6"/>
-                </svg>
-              </div>
-            </div>
-          </a>
-        </li>
-      </ul>
-    </section>
 
     <div id="home-workday-root"></div>
 
@@ -2060,13 +1896,13 @@
         <div class="court-cards-row">
           <figure class="court-tile inview-item">
             <img
-              src="/src/assets/sales2.png"
-              alt="Sales specialist explaining business growth and performance"
+              src="/src/assets/emp.png"
+              alt="Field sales representative organising customer visits"
               loading="lazy"
             />
-            <figcaption class="court-caption tone-clay">
-              <div class="court-name">Powerful Analytics</div>
-              <div class="court-desc">Gain valuable insights into sales trends and revenue generation.</div>
+            <figcaption class="court-caption tone-blue">
+              <div class="court-name">Smart Route Planning</div>
+              <div class="court-desc">Plan customer visits and keep field teams connected with mobile access to customer information.</div>
             </figcaption>
           </figure>
 
@@ -2079,6 +1915,18 @@
             <figcaption class="court-caption tone-blue">
               <div class="court-name">Order Management</div>
               <div class="court-desc">Simplify orders and track their status in real time.</div>
+            </figcaption>
+          </figure>
+
+          <figure class="court-tile inview-item">
+            <img
+              src="/src/assets/sales2.png"
+              alt="Sales specialist explaining business growth and performance"
+              loading="lazy"
+            />
+            <figcaption class="court-caption tone-clay">
+              <div class="court-name">Powerful Analytics</div>
+              <div class="court-desc">Gain valuable insights into sales trends and revenue generation.</div>
             </figcaption>
           </figure>
         </div>
@@ -2099,10 +1947,10 @@
 
       <dl class="stats-grid">
         <div class="stat-cell inview-item">
-          <dt class="sr-only">Happy clients</dt>
+          <dt class="sr-only">Clients</dt>
           <dd>
-            <div class="stat-value">10+</div>
-            <div class="stat-label">Happy clients</div>
+            <div class="stat-value">50+</div>
+            <div class="stat-label">Clients</div>
           </dd>
         </div>
 
@@ -2132,65 +1980,7 @@
       </dl>
     </section>
 
-    <!-- 6. TESTIMONIALS SECTION -->
-    <section class="testimonials-section" id="testimonials">
-      <div class="eyebrow dark">
-        <span class="eyebrow-dot"></span>
-        <span>Why Probiz Connect</span>
-      </div>
-
-      <h2 class="testimonials-title" id="testimonials-title">
-        <div class="clip-line"><span class="clip-inner">Built for</span></div><br/>
-        <div class="clip-line"><span class="clip-inner">your business</span></div>
-      </h2>
-
-      <ul class="testimonials-grid">
-        <li class="inview-item">
-          <figure class="testimonial-card">
-            <div>
-              <div class="quote-glyph">&ldquo;</div>
-              <blockquote>Gain valuable insights into sales trends and revenue with powerful reporting tools.</blockquote>
-            </div>
-            <figcaption class="testimonial-person"><img class="testimonial-portrait" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Illustrative portrait" width="64" height="64" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><div class="testimonial-person-copy"><div class="author-name">Sales Connect</div>
-              <div class="author-role">Analytics &amp; Reporting</div></div></figcaption>
-          </figure>
-        </li>
-
-        <li class="inview-item">
-          <figure class="testimonial-card">
-            <div>
-              <div class="quote-glyph">&ldquo;</div>
-              <blockquote>Streamline order processing, inventory tracking, performance analysis, and communication.</blockquote>
-            </div>
-            <figcaption class="testimonial-person"><img class="testimonial-portrait" src="https://randomuser.me/api/portraits/women/44.jpg" alt="Illustrative portrait" width="64" height="64" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><div class="testimonial-person-copy"><div class="author-name">Dealer Connect</div>
-              <div class="author-role">Dealer Network Management</div></div></figcaption>
-          </figure>
-        </li>
-
-        <li class="inview-item">
-          <figure class="testimonial-card">
-            <div>
-              <div class="quote-glyph">&ldquo;</div>
-              <blockquote>Equip your field sales team with the tools and technology they need to excel.</blockquote>
-            </div>
-            <figcaption class="testimonial-person"><img class="testimonial-portrait" src="https://randomuser.me/api/portraits/men/46.jpg" alt="Illustrative portrait" width="64" height="64" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><div class="testimonial-person-copy"><div class="author-name">Employee Connect</div>
-              <div class="author-role">Field Sales Empowerment</div></div></figcaption>
-          </figure>
-        </li>
-
-        <li class="inview-item">
-          <figure class="testimonial-card">
-            <div>
-              <div class="quote-glyph">&ldquo;</div>
-              <blockquote>Build stronger partner relationships with loyalty programs, rewards, and real-time performance insights.</blockquote>
-            </div>
-            <figcaption class="testimonial-person"><img class="testimonial-portrait" src="https://randomuser.me/api/portraits/women/68.jpg" alt="Illustrative portrait" width="64" height="64" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><div class="testimonial-person-copy"><div class="author-name">Partner Connect</div>
-              <div class="author-role">Loyalty &amp; Partner Engagement</div></div></figcaption>
-          </figure>
-        </li>
-      </ul>
-      <p class="testimonial-photo-note">Illustrative portraits · Platform capability highlights</p>
-    </section>
+    <div id="home-why-root"></div>
 
     <!-- 6B. COACH DIRECTORY SECTION -->
     <div id="academy-globe-root"></div>
@@ -2398,47 +2188,7 @@
         </h2>
       </div>
 
-      <ul class="faq-list">
-        <li class="faq-item inview-item active">
-          <button class="faq-header" type="button" aria-expanded="true">
-            <span>How does Sales Connect integrate with existing systems?</span>
-            <span class="faq-icon-pill">+</span>
-          </button>
-          <div class="faq-body">
-            Sales Connect integrates with popular CRM, ERP, and accounting systems through a comprehensive API, with real-time data synchronisation and dedicated integration support.
-          </div>
-        </li>
-
-        <li class="faq-item inview-item">
-          <button class="faq-header" type="button" aria-expanded="false">
-            <span>How does Dealer Connect help manage distributor networks?</span>
-            <span class="faq-icon-pill">+</span>
-          </button>
-          <div class="faq-body">
-            Dealer Connect centralises order processing, inventory tracking, performance monitoring, and communication so you can oversee your dealer network from one dashboard.
-          </div>
-        </li>
-
-        <li class="faq-item inview-item">
-          <button class="faq-header" type="button" aria-expanded="false">
-            <span>Is there mobile support for field sales teams?</span>
-            <span class="faq-icon-pill">+</span>
-          </button>
-          <div class="faq-body">
-            Employee Connect provides mobile tools for customer management, order processing, inventory access, route optimisation, and real-time communication.
-          </div>
-        </li>
-
-        <li class="faq-item inview-item">
-          <button class="faq-header" type="button" aria-expanded="false">
-            <span>What loyalty programs are available for partners?</span>
-            <span class="faq-icon-pill">+</span>
-          </button>
-          <div class="faq-body">
-            Partner Connect offers loyalty programs and reward mechanisms, including performance-based incentives, recognition systems, and benefits that strengthen partner engagement.
-          </div>
-        </li>
-      </ul>
+      <div id="home-faq-root"></div>
     </section>
 
     <!-- 7. FOOTER -->
@@ -2541,6 +2291,7 @@
   <!-- LOGIC SCRIPT USING LENIS AND SPRING MOTION -->
   <script type="module">
     import salesPreview from "/src/assets/sales1.png";
+    import b2bPreview from "/src/assets/b2b.png";
     import dealerPreview from "/src/assets/blog1.jpeg";
     import employeePreview from "/src/assets/emp.png";
     import partnerPreview from "/src/assets/partner1.webp";
@@ -2579,12 +2330,24 @@
 
     window.addEventListener("baseline:navigate", () => { lenis.scrollTo(0, { immediate: true, force: true }); });
 
+    let scrollLoop = 0;
+    let lastParallaxScroll = -1;
     function raf(time) {
+      scrollLoop = 0;
+      if (document.hidden) return;
       if (lenis && typeof lenis.raf === "function") lenis.raf(time);
-      if (window.location.pathname === "/") updateParallaxOnScroll();
-      requestAnimationFrame(raf);
+      if (window.location.pathname === "/" && window.scrollY !== lastParallaxScroll) {
+        lastParallaxScroll = window.scrollY;
+        updateParallaxOnScroll();
+      }
+      scrollLoop = requestAnimationFrame(raf);
     }
-    requestAnimationFrame(raf);
+    window.addEventListener("resize", () => { lastParallaxScroll = -1; });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) { cancelAnimationFrame(scrollLoop); scrollLoop = 0; }
+      else if (!scrollLoop) scrollLoop = requestAnimationFrame(raf);
+    });
+    scrollLoop = requestAnimationFrame(raf);
 
     // Scroll Lock Helpers
     function lockScroll() {
@@ -2619,20 +2382,25 @@
           setTimeout(() => w.classList.add("clip-revealed"), i * 140);
         });
 
-        setTimeout(() => {
-          document.querySelectorAll("#hero-tagline .clip-line").forEach((l, i) => {
-            setTimeout(() => l.classList.add("clip-revealed"), i * 110);
+        // Animate the text itself so the subheading keeps its positioned offset.
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.querySelectorAll("#hero [data-hero-intro]").forEach((element, index) => {
+            element.animate([
+              { opacity: 0, translate: "0 18px" },
+              { opacity: 1, translate: "0 0" }
+            ], {
+              duration: 750,
+              delay: index * 85,
+              easing: "cubic-bezier(.22,1,.36,1)",
+              fill: "backwards"
+            });
           });
-        }, 350);
+        }
 
         // Slide in Collection & Membership cards
         setTimeout(() => {
           document.getElementById("hero-collection-slider")?.classList.add("is-inview");
         }, 650);
-
-        setTimeout(() => {
-          document.getElementById("hero-membership-card")?.classList.add("is-inview");
-        }, 780);
 
         startCollectionAutoplay();
       }, 150);
@@ -2653,11 +2421,6 @@
     // 4. PARALLAX EFFECTS ON SCROLL
     const heroSection = document.getElementById("hero");
     const heroPlate = document.getElementById("hero-plate");
-    const gw1 = document.getElementById("gw-1");
-    const gw2 = document.getElementById("gw-2");
-    const gw3 = document.getElementById("gw-3");
-    const gw4 = document.getElementById("gw-4");
-    const trustSection = document.getElementById("trust");
 
     function updateParallaxOnScroll() {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -2703,7 +2466,7 @@
         href: "/features/sales-connect",
         title: "Sales & Distribution",
         cta: "Explore solutions &rarr;",
-        img: salesPreview,
+        img: b2bPreview,
         alt: "Probiz Connect business solution illustration"
       },
       {
@@ -2763,130 +2526,33 @@
       }, 200);
     }
 
+    let collectionTimer = 0;
+    let collectionVisible = false;
+    let collectionAutoplayEnabled = false;
+    const collectionMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    function syncCollectionAutoplay() {
+      const shouldPlay = collectionAutoplayEnabled && collectionVisible && !document.hidden && location.pathname === "/" && !collectionMotion.matches;
+      if (shouldPlay && !collectionTimer) {
+        collectionTimer = setInterval(() => renderCollection((currentColIdx + 1) % collections.length), 3800);
+      } else if (!shouldPlay && collectionTimer) {
+        clearInterval(collectionTimer);
+        collectionTimer = 0;
+      }
+    }
+    const collectionObserver = new IntersectionObserver(([entry]) => { collectionVisible = entry.isIntersecting; syncCollectionAutoplay(); });
+    const collectionHost = document.getElementById("hero-collection-slider");
+    if (collectionHost) collectionObserver.observe(collectionHost);
+    document.addEventListener("visibilitychange", syncCollectionAutoplay);
+    window.addEventListener("baseline:navigate", syncCollectionAutoplay);
+    collectionMotion.addEventListener("change", syncCollectionAutoplay);
     function startCollectionAutoplay() {
-      setInterval(() => {
-        renderCollection((currentColIdx + 1) % collections.length);
-      }, 3800);
+      collectionAutoplayEnabled = true;
+      syncCollectionAutoplay();
     }
 
     colDots.forEach((btn, idx) => {
       btn.addEventListener("click", () => renderCollection(idx));
     });
-
-    // FAQ Accordion interaction
-    document.querySelectorAll(".faq-item").forEach((item) => {
-      const header = item.querySelector(".faq-header");
-      header?.addEventListener("click", () => {
-        const isActive = item.classList.contains("active");
-        document.querySelectorAll(".faq-item").forEach((el) => {
-          el.classList.remove("active");
-          el.querySelector(".faq-header")?.setAttribute("aria-expanded", "false");
-        });
-        if (!isActive) {
-          item.classList.add("active");
-          header.setAttribute("aria-expanded", "true");
-        }
-      });
-    });
-
-    // 7. TRUST COACH CAROUSEL
-    const coaches = [
-      {
-        headline: ["AI-powered", "Sales &", "Distribution", "Platform"],
-        name: "Sales Connect",
-        role: "Sales & Distribution Management",
-        img: salesPreview,
-        alt: "Probiz Connect business solution illustration"
-      },
-      {
-        headline: ["Real-time", "Orders", "Smarter", "Networks"],
-        name: "Dealer Connect",
-        role: "Dealer & Distributor Management",
-        img: dealerPreview,
-        alt: "Probiz Connect business solution illustration"
-      },
-      {
-        headline: ["Empower", "Your Team", "Drive", "Growth"],
-        name: "Employee Connect",
-        role: "Field Sales Empowerment",
-        img: employeePreview,
-        alt: "Probiz Connect business solution illustration"
-      },
-      {
-        headline: ["Connect", "Partners", "Reward", "Loyalty"],
-        name: "Partner Connect",
-        role: "Loyalty & Partner Engagement",
-        img: partnerPreview,
-        alt: "Connected partner and customer ecosystem"
-      }
-    ];
-
-    let currentCoachIdx = 0;
-    const coachImg = document.getElementById("coach-img");
-    const coachName = document.getElementById("coach-name");
-    const coachRole = document.getElementById("coach-role");
-    const trustDots = document.querySelectorAll("#trust-dots button");
-
-    let trustChangeVersion = 0;
-    async function renderCoach(idx) {
-      currentCoachIdx = idx;
-      const version = ++trustChangeVersion;
-      const c = coaches[idx];
-      const preload = new Image();
-      preload.src = c.img;
-      try { await preload.decode(); } catch { return; }
-      if (version !== trustChangeVersion) return;
-      coachImg.src = c.img;
-      coachImg.alt = c.alt;
-      coachName.textContent = c.name;
-      coachRole.textContent = c.role;
-      document.dispatchEvent(new Event("probiz:trust-change"));
-
-      // Re-trigger ghost words
-      const gwInners = [
-        document.querySelector("#gw-1 .clip-inner"),
-        document.querySelector("#gw-2 .clip-inner"),
-        document.querySelector("#gw-3 .clip-inner"),
-        document.querySelector("#gw-4 .clip-inner")
-      ];
-
-      gwInners.forEach((span, i) => {
-        span.parentElement.classList.remove("clip-revealed");
-        span.textContent = c.headline[i];
-      });
-
-      setTimeout(() => {
-        gwInners.forEach((span, i) => {
-          setTimeout(() => span.parentElement.classList.add("clip-revealed"), i * 80);
-        });
-      }, 100);
-
-      trustDots.forEach((dot, i) => {
-        dot.classList.toggle("active", i === idx);
-        dot.setAttribute("aria-pressed", String(i === idx));
-      });
-    }
-
-    document.getElementById("trust-prev")?.addEventListener("click", () => {
-      renderCoach((currentCoachIdx === 0 ? coaches.length - 1 : currentCoachIdx - 1));
-    });
-    document.getElementById("trust-next")?.addEventListener("click", () => {
-      renderCoach((currentCoachIdx + 1) % coaches.length);
-    });
-    trustDots.forEach((dot, idx) => {
-      dot.addEventListener("click", () => renderCoach(idx));
-    });
-
-    // Initial ghost reveal on intersection
-    const trustObserver = new IntersectionObserver((entries) => {
-      if (entries[0].isIntersecting) {
-        document.querySelectorAll(".clip-word-ghost").forEach((w, i) => {
-          setTimeout(() => w.classList.add("clip-revealed"), i * 90);
-        });
-        trustObserver.disconnect();
-      }
-    }, { threshold: 0.2 });
-    if (trustSection) trustObserver.observe(trustSection);
 
     // 8. CONTACT MODAL HANDLING
     const contactModal = document.getElementById("contact-modal");

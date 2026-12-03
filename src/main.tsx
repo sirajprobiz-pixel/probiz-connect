@@ -15,6 +15,10 @@ import "./home-globe";
 import "./home-media";
 import "./home-polish.css";
 
-import "./trust-reveal";
+import "./home-services";
 
 import "./home-story";
+
+import "./home-why";
+
+import "./home-faq";
