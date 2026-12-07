@@ -29,3 +29,25 @@
   .probiz-footer .tpf-foot { flex-wrap: wrap; justify-content: center; gap: 6px 16px; font-size: 11px; }
   .probiz-footer .tpf-credit { bottom: 4em; font-size: 9px; }
 }
+/* Keep legal links clear of the footer fold and give narrow layouts real flow. */
+.probiz-footer .tpf-side { top: 83%; gap: 8px; }
+.probiz-footer .tpf-foot { flex-wrap: wrap; row-gap: 12px; }
+@media (max-width: 900px) {
+  .probiz-footer .tpf-flank { display: none; }
+  .probiz-footer .tpf-status { top: 17%; }
+  .probiz-footer .tpf-col { top: 25%; max-width: 42%; }
+  .probiz-footer .tpf-col h3 { white-space: normal; }
+  .probiz-footer .tpf-side { top: 83%; }
+  .probiz-footer .tpf-credit { position: static; transform: none; order: 3; flex-basis: 100%; text-align: center; white-space: normal; line-height: 1.6; }
+  .probiz-footer .tpf-foot { bottom: 3%; justify-content: center; }
+}
+@media (max-width: 620px) {
+  .probiz-footer .tpf-status { top: 14%; }
+  .probiz-footer .tpf-col { top: 21%; }
+  .probiz-footer .tpf-brand { top: 67%; }
+  .probiz-footer .tpf-eye { white-space: normal; text-align: center; line-height: 1.5; }
+  .probiz-footer .tpf-side { top: 79%; }
+  .probiz-footer .tpf-side.l { left: 29% !important; }
+  .probiz-footer .tpf-side.r { left: 71% !important; }
+  .probiz-footer .tpf-foot { bottom: 4%; }
+}
